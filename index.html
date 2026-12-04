@@ -368,7 +368,54 @@ html.p3d .pvTog span:first-child,html:not(.p3d) .pvTog span:last-child{backgroun
 .skin i{font-style:normal;color:var(--a);font-size:.56rem;letter-spacing:.1em}
 .skin:not(.on) i{color:var(--mu)}
 .lockBox{display:flex;flex-direction:column;align-items:center;gap:.4rem;padding:.8rem .5rem;text-align:center}.lockIc{font-size:2.6rem}.lockBox b{font-size:1.05rem;letter-spacing:.12em;color:var(--a)}.lockBox small{color:var(--mu);font-size:.8rem}
-#mode button.locked{opacity:.65}
+#mode button.locked{opacity:.85;position:relative;overflow:hidden}
+#mode button.locked::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:repeating-linear-gradient(-45deg,#ffc233 0 5px,#111 5px 10px);background-size:14.14px 3px;animation:lkBtn 1s linear infinite}
+@keyframes lkBtn{to{background-position:14.14px 0}}
+.lkBox{position:relative;overflow:hidden;border-radius:1rem;background:radial-gradient(ellipse at 50% 0,#1b2a63,#0a1030 70%);border:1px solid rgba(255,194,51,.45);padding:0 0 .9rem;text-align:center;color:#fff}
+.lkTape{position:relative;height:.9rem;overflow:hidden;background:#111}
+.lkTape::before{content:"";position:absolute;top:0;bottom:0;left:0;width:calc(100% + 60px);background:repeating-linear-gradient(-45deg,#ffc233 0 14px,#111 14px 28px);animation:lkTape 1.2s linear infinite}
+.lkTape.rev::before{animation-direction:reverse}
+@keyframes lkTape{to{transform:translateX(-39.6px)}}
+.lkStage{position:relative;display:flex;align-items:center;justify-content:center;gap:.4rem;padding:1rem .5rem .3rem}
+.lkLock{width:5.6rem;height:6.6rem;filter:drop-shadow(0 .5rem .7rem rgba(0,0,0,.55));transform-origin:50% 12%;animation:lkSway 3.2s ease-in-out infinite}
+@keyframes lkSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.lkSh{transform-box:fill-box;transform-origin:100% 100%;animation:lkJig 3.2s ease-in-out infinite}
+@keyframes lkJig{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-9deg)}82%{transform:rotate(5deg)}88%{transform:rotate(-4deg)}94%{transform:rotate(0)}}
+.lkKey{animation:lkGlow 1.6s ease-in-out infinite}
+@keyframes lkGlow{0%,100%{opacity:.55}50%{opacity:1}}
+.lkGear{width:2.3rem;height:2.3rem;color:#ffc233;opacity:.9;animation:lkSpin 4s linear infinite}
+.lkGear.g2{width:1.6rem;height:1.6rem;color:#7f90c4;animation-direction:reverse;margin-top:2.4rem}
+.lkGear.g1{margin-bottom:2.4rem}
+@keyframes lkSpin{to{transform:rotate(360deg)}}
+.lkSp{position:absolute;width:.28rem;height:.28rem;border-radius:50%;background:#ffd86b;box-shadow:0 0 .5rem #ffc233;opacity:0;animation:lkSpark 1.8s ease-out infinite}
+.lkSp.a{left:38%;top:3.6rem}.lkSp.b{left:58%;top:3.9rem;animation-delay:.6s}.lkSp.c{left:48%;top:3.4rem;animation-delay:1.2s}
+@keyframes lkSpark{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx,-1.4rem),-2rem) scale(.2)}}
+.lkSp.b{--dx:1.6rem}.lkSp.c{--dx:.2rem}
+.lkBox h4{margin:.4rem .6rem .1rem;font-size:1.1rem;letter-spacing:.16em;color:#ffc233;font-weight:900;text-shadow:0 0 .8rem rgba(255,194,51,.35)}
+.lkBox p{margin:.1rem .9rem;font-size:.8rem;color:#b5c3ee;line-height:1.35}
+.lkSoon{display:inline-block;margin:.55rem 0 .2rem;padding:.2rem .8rem;border-radius:99px;font-size:.62rem;letter-spacing:.2em;font-weight:900;color:#111;background:linear-gradient(90deg,#ffc233,#ffe08a,#ffc233);background-size:200% 100%;animation:lkShine 2.2s linear infinite}
+@keyframes lkShine{to{background-position:-200% 0}}
+.lkSteps{display:flex;gap:.35rem;justify-content:center;margin:.5rem .7rem .2rem}
+.lkSteps span{flex:1;font-size:.58rem;letter-spacing:.1em;font-weight:900;padding:.3rem .2rem;border-radius:.6rem;background:rgba(255,255,255,.06);color:#7f90c4;border:1px solid rgba(255,255,255,.1)}
+.lkSteps .ok{color:#19d3a2;border-color:rgba(25,211,162,.5);background:rgba(25,211,162,.1)}
+.lkSteps .on{color:#ffc233;border-color:rgba(255,194,51,.7);background:rgba(255,194,51,.12);animation:lkPulse 1.2s ease-in-out infinite}
+@keyframes lkPulse{50%{box-shadow:0 0 .8rem rgba(255,194,51,.5)}}
+.lkBar{height:.55rem;margin:.55rem .9rem .3rem;border-radius:99px;overflow:hidden;background:#111;border:1px solid rgba(255,194,51,.4);position:relative}
+.lkBar::before{content:"";position:absolute;top:0;bottom:0;left:0;width:calc(100% + 60px);background:repeating-linear-gradient(-45deg,#ffc233 0 10px,#111 10px 20px);animation:lkTape 1s linear infinite;transform-origin:left}
+@media (prefers-reduced-motion:reduce){.lkLock,.lkSh,.lkKey,.lkGear,.lkSp,.lkSoon,.lkSteps .on,.lkTape::before,.lkBar::before,#mode button.locked::after{animation:none}}
+.rlW details{margin:.45rem 0;border-radius:.8rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);overflow:hidden}
+.rlW summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.5rem;padding:.65rem .75rem;font-weight:900;font-size:.8rem;letter-spacing:.08em}
+.rlW summary::-webkit-details-marker{display:none}.rlW summary::after{content:"+";margin-left:auto;color:#ffc233;font-size:1.1rem}.rlW details[open] summary::after{content:"\2212"}
+.rlW .rb{padding:0 .8rem .7rem;font-size:.78rem;line-height:1.45;color:#c6d2f5}.rlW .rb ul{padding-left:0;margin:.2rem 0}.rlW .rb li{margin:.3rem 0 .3rem 1.1rem}.rlW .rb b{color:#fff}.rlW .rb p{margin:.3rem 0}
+.rlW .lad{margin:.35rem 0;padding:.5rem .6rem;border-radius:.6rem;border-left:4px solid var(--c,#ffc233);background:rgba(255,255,255,.05)}.rlW .lad b{display:block;color:var(--c,#ffc233);letter-spacing:.08em;font-size:.72rem}
+.gst{display:inline-block;margin-left:.4rem;font-size:.55rem;padding:.1rem .5rem;border-radius:99px;font-weight:900;letter-spacing:.1em;vertical-align:middle}.gst.lock{background:rgba(255,194,51,.16);color:#ffc233}.gst.open{background:rgba(25,211,162,.16);color:#19d3a2}
+.gcl{margin:.35rem 0;padding:.5rem .65rem;border-radius:.6rem;background:rgba(255,194,51,.07);border:1px dashed rgba(255,194,51,.5)}.gcl b{color:#ffc233;letter-spacing:.1em;font-size:.65rem;display:block;margin-bottom:.1rem}
+.gh{margin:.7rem 0 .2rem;font-weight:900;letter-spacing:.1em;color:#ffc233;font-size:.75rem}
+.gtop{text-align:center;padding:.6rem .5rem;margin-bottom:.2rem;border-radius:.9rem;background:linear-gradient(180deg,rgba(255,194,51,.14),rgba(255,194,51,.04));border:1px solid rgba(255,194,51,.4)}.gtop b{display:block;letter-spacing:.14em;color:#ffc233;font-size:.95rem}.gtop span{font-size:.74rem;color:#c6d2f5}
+.lkClue{margin:.6rem .8rem .1rem;padding:.5rem .6rem;border-radius:.7rem;background:rgba(255,194,51,.08);border:1px dashed rgba(255,194,51,.55);font-size:.78rem;color:#ffe9b0;line-height:1.35;text-align:left}.lkClue b{display:block;color:#ffc233;font-size:.62rem;letter-spacing:.14em;margin-bottom:.15rem}.lkClue small{display:block;margin-top:.3rem;font-size:.62rem;color:#8d9cc6}
+.rlW .rn{margin:.5rem 0 0;padding:.5rem .6rem;border-radius:.6rem;background:rgba(255,194,51,.1);border:1px solid rgba(255,194,51,.35);font-size:.72rem;color:#ffe08a}
+#tcaRules{position:fixed;inset:0;z-index:10002;overflow:auto;background:radial-gradient(ellipse at 50% 0,#12399e,#061046 55%,#020722);color:#fff;padding:.8rem}
+#tcaRules .rlTop{display:flex;align-items:center;justify-content:space-between;margin:0 auto .5rem;max-width:40rem;font-weight:900;letter-spacing:.1em}#tcaRules .rlW{max-width:40rem;margin:0 auto}
 
 /* ---- LEARN + SHOP views share the side pane like PROFILE ---- */
 #app[data-view=learn] #paneTimer,#app[data-view=shop] #paneTimer{display:none}
@@ -1330,7 +1377,7 @@ var ACH=[
  ['ses3','🗂️','Organised','Have 3 sessions.',1,function(D){return cnt(D.ses,3)}],
  ['name','📛','Make It Yours','Set your profile name.',1,function(){return[PROF.ev&&PROF.ev.name?1:0,1]}],
  ['logo','🖼️','Show Your Colours','Add your own logo to your profile.',1,function(){return[PROF.ev&&PROF.ev.logo?1:0,1]}]];
-function profPts(){var t=0;ACH.forEach(function(a){if(PROF.ach[a[0]])t+=TPTS[a[4]]});return t}
+function profPts(){var t=0;ACH.forEach(function(a){if(PROF.ach[a[0]]&&!(PROF.ck&&PROF.ck[a[0]]))t+=TPTS[a[4]]});return t}
 function rankOf(pts){var i,r=0;for(i=0;i<RANKS.length;i++)if(pts>=RANKS[i][0])r=i;return r}
 var newAch={};
 /* unlock anything that is now done. silent = no toast (first run for people who already have solves) */
@@ -1469,10 +1516,11 @@ function renderProfile(body){
     h('div',{cls:'pfNext',text:nx?pts+' PTS · '+(nx[0]-pts)+' TO '+nx[1]:pts+' PTS · MAX RANK'})])]));
   if(TCA.decorateProfile)TCA.decorateProfile(pf);
   /* menu inside the profile */
-  var tabs=[['over','OVERVIEW'],['bdg','BADGES'],['ach','ACHIEVEMENTS'],['cube','CUBE']],bar=h('div',{cls:'pfTabs'});
+  var tabs=[['over','OVERVIEW'],['bdg','BADGES'],['xb','SHOWCASE'],['ach','ACHIEVEMENTS'],['cube','CUBE']],bar=h('div',{cls:'pfTabs'});
   tabs.forEach(function(t){bar.appendChild(h('button',{cls:'pfTab'+(pTab===t[0]?' on':''),text:t[1],onclick:function(){pTab=t[0];renderSide()}}))});
   pf.appendChild(bar);
   if(pTab==='bdg'){if(TCA.badgeSection)TCA.badgeSection(pf)}
+  else if(pTab==='xb'){if(TCA.showcase)TCA.showcase(pf)}
   else if(pTab==='cube'){myCubeSection(pf)}
   else if(pTab==='ach'){profAch(pf,D,done)}
   else profOverview(pf,DA);
@@ -1673,6 +1721,7 @@ var SETP={
   b.appendChild(gp('SESSIONS'));
   b.appendChild(h('div',{cls:'segs',style:'margin:.4rem 0'},[h('button',{cls:'chip',text:'SESSIONS',onclick:sessionSheet}),h('button',{cls:'chip',text:'COPY TIMES',onclick:function(){copy(timesText())}}),
     h('button',{cls:'chip red',text:'CLEAR THIS SESSION',onclick:function(){confirmSheet('Clear all '+S().solves.length+' solves in "'+S().name+'"?',function(){S().solves=[];persist();cur.lastId=null;idleView();renderAll()})}})]))},
+ music:function(b){if(TCA.musicSettings)TCA.musicSettings(b)},
  background:function(b){
   b.appendChild(gp('ANIMATED BACKGROUND'));
   b.appendChild(segRow('BACKGROUND','bg',[['cubes','3D CUBES'],['aurora','AURORA'],['grid','GRID'],['rain','CODE RAIN'],['image','PICTURE'],['off','OFF']],function(){if(ST.bg==='image'&&!ST.bgimg)pickBg();else bgApply()}));
@@ -1681,7 +1730,8 @@ var SETP={
   b.appendChild(h('div',{cls:'f'},[h('label',{text:'FROM YOUR GALLERY, WORKS OFFLINE'}),h('div',{cls:'segs'},[
     h('button',{cls:'chip fill',text:'CHOOSE PICTURE',onclick:pickBg}),
     h('button',{cls:'chip red',text:'REMOVE',onclick:function(){ST.bgimg=false;if(ST.bg==='image')ST.bg='cubes';persist();try{window.CubeNative&&window.CubeNative.removeBg&&window.CubeNative.removeBg();try{localStorage.removeItem('tca_bgimg_v1')}catch(x){}}catch(e){}bgApply();settingsSheet('background');toast('Picture removed')}})])]));
-  b.appendChild(segRow('DARKEN THE PICTURE','dim',[[0,'0%'],[0.2,'20%'],[0.4,'40%'],[0.6,'60%']],function(){bgApply()}))},
+  b.appendChild(segRow('DARKEN THE PICTURE','dim',[[0,'0%'],[0.2,'20%'],[0.4,'40%'],[0.6,'60%']],function(){bgApply()}));
+   if(TCA.bgSettings)TCA.bgSettings(b)},
  about:function(b){
   var AB=window.TCA_ABOUT;
   function kv(k,v){return h('div',{style:'display:flex;gap:.6rem;justify-content:space-between;padding:.32rem 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.78rem'},[h('span',{text:k,style:'color:var(--mu);font-weight:700;letter-spacing:.04em;flex:none'}),h('span',{text:v,style:'text-align:right;word-break:break-word'})])}
@@ -1732,7 +1782,7 @@ var SETP={
  data:function(b){
   b.appendChild(gp('BACKUP'));
   b.appendChild(bkBox());
-  b.appendChild(setNote('Export saves everything in one file: all sessions and solves, settings, your profile, logo and achievements. Import brings it back on this or another phone. csTimer exports can be imported too.'));
+  b.appendChild(setNote('Export saves EVERYTHING in one file: all sessions and solves, settings, your profile, logo, achievements, badges, shop items and what you wear, backgrounds, music settings, your own pictures / videos / songs (up to 45 MB), learn progress and AI battle history. Import brings it back on this or another phone. csTimer exports can be imported too.'));
   b.appendChild(h('div',{cls:'segs',style:'margin:.4rem 0'},[h('button',{cls:'chip fill',text:'EXPORT EVERYTHING',onclick:exportSheet}),h('button',{cls:'chip fill',text:'IMPORT',onclick:importSheet})]));
   b.appendChild(gp('SESSIONS'));
   b.appendChild(h('div',{cls:'segs',style:'margin:.4rem 0'},[h('button',{cls:'chip',text:'SESSIONS',onclick:sessionSheet}),h('button',{cls:'chip',text:'COPY TIMES',onclick:function(){copy(timesText())}})]));
@@ -1741,9 +1791,108 @@ var SETP={
     h('button',{cls:'chip',text:'RESET ACHIEVEMENTS',onclick:resetAch}),
     h('button',{cls:'chip',text:'RESET SETTINGS',onclick:function(){confirmSheet('Put every setting back to its default? Solves and profile stay.',function(){var k;for(k in DEF)ST[k]=DEF[k];persist();applySettings();bgApply();layout();renderAll();idleView();toast('Settings reset')})}}),
     h('button',{cls:'chip red',text:'ERASE ALL',onclick:function(){confirmSheet('Erase every session and every solve?',function(){DB.sessions=[mkSession('Session 1','333')];DB.cur=DB.sessions[0].id;persist();cur.lastId=null;newScramble(false);idleView();renderAll()})}})]))}};
+function rulesNode(){
+  var W=h('div',{cls:'rlW'});
+  function sec(ic,t,body,open){return '<details'+(open?' open':'')+'><summary><span>'+ic+'</span>'+t+'</summary><div class="rb">'+body+'</div></details>'}
+  function lad(c,t,d){return '<div class="lad" style="--c:'+c+'"><b>'+t+'</b>'+d+'</div>'}
+  W.innerHTML=
+   sec('\uD83C\uDFC6','HOW THE LEADERBOARD WORKS',
+    '<p>Every puzzle has its own boards. You need to be signed in and online. Your phone sends your times to the board.</p><ul>'+
+    '<li><b>AO5 (LATEST)</b>: your latest finished average of 5, made from 5 fresh solves in a row.</li>'+
+    '<li><b>PB (SINGLE)</b>: your best single solve of the season.</li>'+
+    '<li><b>WEEKLY</b>: a weekly ao5 board. It starts again every new week.</li>'+
+    '<li>Each board shows the <b>top 50</b>. Tap <b>ONLY FOLLOWING</b> to see just the people you follow.</li>'+
+    '<li>A <b>season lasts 5 months</b> (Season 1 started on 1 December 2026). When it ends, a new season board starts and old seasons stay as history.</li>'+
+    '<li>Staff can reset a board. Your phone then clears its season times on the next sync.</li>'+
+    '<li><b>AI Battle and practice are never ranked.</b> Only normal timer solves count.</li></ul>',true)+
+   sec('\uD83D\uDCCB','FAIR PLAY RULES',
+    '<ul><li>Use the scramble the app gives you (or a proper scramble for that puzzle). Never pick easy scrambles.</li>'+
+    '<li>Follow inspection: 15 seconds, a +2 penalty after that, and a DNF if you go too late.</li>'+
+    '<li>Never edit, add or fake a time. Never use a modified app, script or macro to change what is sent to the board.</li>'+
+    '<li>Importing your own old backup or csTimer file is fine. Importing someone else\u2019s solves, or edited solves, to climb the board is cheating.</li>'+
+    '<li>One person, one account. No shared accounts and no second account to take another spot.</li>'+
+    '<li>Be respectful in names, bios and messages.</li></ul>')+
+   sec('\uD83D\uDD75\uFE0F','HOW CHEATERS ARE FOUND',
+    '<p>The app sends the time from your own phone, so no app can prove by itself that a time is real. Because of that, TCA staff check the boards and listen to reports from members.</p><ul>'+
+    '<li><b>Warning signs:</b> a time much faster than your normal results, a sudden huge jump, a PB that does not match your solve history, many perfect ao5 in a row, or a brand-new account that goes straight to the top.</li>'+
+    '<li><b>Proof:</b> staff can ask you to show a screen recording of a few solves, or your exported backup (SETTINGS &gt; DATA &gt; EXPORT) so they can see your full solve list. If you cannot show proof, the time can be removed.</li>'+
+    '<li><b>Reports:</b> anyone can tell staff about a suspicious time (SETTINGS &gt; ABOUT &gt; DISCORD SUPPORT).</li>'+
+    '<li>Staff have roles (owner, admin, mod, viewer) and every staff action is saved in an admin log.</li></ul>')+
+   sec('\u2696\uFE0F','PUNISHMENTS',
+    '<p>Staff go step by step, but they can jump straight to a higher step for serious or repeated cheating.</p>'+
+    lad('#ffc233','1 \u00B7 WARNING','Staff tell you what was wrong. Honest mistakes (wrong scramble, mis-tap) are treated gently.')+
+    lad('#ff9f43','2 \u00B7 TIME REMOVED','The suspicious time is deleted from the board.')+
+    lad('#ff7a5c','3 \u00B7 HIDDEN FROM THE LEADERBOARD','All your times are removed and you cannot post new times.')+
+    lad('#ff4d6d','4 \u00B7 KICKED','You are removed from the community for a set time (hours or days).')+
+    lad('#d6224a','5 \u00B7 ACCOUNT DELETED','Your profile is deleted and your times are wiped. For serious or repeated cheating: faking times, a modified app, or several accounts.')+
+    '<div class="rn">Think a decision is wrong? Talk to staff on Discord (SETTINGS &gt; ABOUT). Bring your backup or recording.</div>');
+  return W}
+function rulesOverlay(){
+  var o=document.getElementById('tcaRules');if(o)o.remove();
+  o=document.createElement('div');o.id='tcaRules';
+  var t=h('div',{cls:'rlTop'},[h('span',{text:'RULES & FAIR PLAY'}),h('button',{cls:'cmB',text:'\u2715 CLOSE',onclick:function(){o.remove()}})]);
+  o.appendChild(t);o.appendChild(rulesNode());document.body.appendChild(o)}
+SETP.rules=function(b){b.appendChild(h('div',{cls:'setNote',text:'The rules of the leaderboard. Tap a section to open it.'}));b.appendChild(rulesNode())};
+function guideNode(){
+  var W=h('div',{cls:'rlW'});
+  function st(locked){return '<span class="gst '+(locked?'lock':'open')+'">'+(locked?'\uD83D\uDD12 LOCKED':'\u2705 OPEN')+'</span>'}
+  function sec(ic,t,body,open,extra){return '<details'+(open?' open':'')+'><summary><span>'+ic+'</span>'+t+(extra||'')+'</summary><div class="rb">'+body+'</div></details>'}
+  function clue(t){return '<div class="gcl"><b>\uD83D\uDD0D CLUE</b>'+t+'</div>'}
+  var cl=false,al=false;try{cl=!!CAM_LOCKED;al=!!AI_LOCKED}catch(e){}
+  W.innerHTML=
+   '<div class="gtop"><b>TCA TIMER</b><span>The Cubers Academy cube timer. One app for timing, learning, racing and competing. Tap a section to open it.</span></div>'+
+   sec('\u2B50','WHAT IS THIS APP?',
+    '<p>TCA TIMER is the timer of <b>The Cubers Academy</b>. It times your solves, makes the scrambles, keeps your stats, teaches you how to solve, and lets you compete with friends and the whole community.</p>'+
+    '<ul><li>The timer works <b>fully offline</b>. The community needs internet.</li><li>Your solves live <b>on your phone</b>. Export a backup often (SETTINGS &gt; DATA).</li><li>It runs as an Android app and as a web app on any device.</li></ul>',true)+
+   sec('\u23F1\uFE0F','THE TIMER',
+    '<ul><li><b>Puzzles:</b> 2x2 to 7x7, Pyraminx, Megaminx and Skewb, with proper WCA scrambles.</li>'+
+    '<li><b>Scramble picture:</b> a 3D cube you can drag and turn, or switch to the flat picture. Skewb has a 3D picture too. You can type your own scramble.</li>'+
+    '<li><b>Inspection:</b> 15 seconds with cues at 8 and 12 seconds, then +2 and DNF like a real competition.</li>'+
+    '<li><b>Start:</b> hold until it turns green, then release. Choose live time, seconds only or hidden, and 0.01 or 0.001.</li>'+
+    '<li><b>Sessions and history:</b> keep many sessions, and edit, +2, DNF or delete any solve. You can also add a time by hand.</li>'+
+    '<li><b>Stats:</b> best, mean, median, ao5, ao12, ao50 and ao100, with the best of each.</li>'+
+    '<li><b>Gadgets:</b> sound, vibration, Bluetooth keyboard (SPACE or a button you teach it), Stackmat by audio cable and GAN Bluetooth timers (Android).</li></ul>')+
+   sec('\uD83C\uDFA8','LOOK AND FEEL',
+    '<ul><li>Backgrounds: 3D cubes that scramble and solve themselves, aurora, grid, code rain, or <b>your own picture</b>.</li><li>Choose your colours and display options in SETTINGS.</li><li>Works in portrait and landscape, full screen on Android.</li></ul>')+
+   sec('\uD83C\uDF93','LEARN',
+    '<ul><li>Courses for <b>CFOP, Roux and ZB</b> that explain every step.</li><li><b>993 algorithms</b>, each shown with an animated 3D cube.</li></ul>')+
+   sec('\uD83D\uDECD\uFE0F','SHOP AND QUESTS',
+    '<p>Finish quests to unlock avatar borders and more.</p>')+
+   sec('\uD83D\uDC64','PROFILE, ACHIEVEMENTS AND GOALS',
+    '<ul><li><b>Profile:</b> your name, club, your own logo, your cube (MY CUBE), your rank and points.</li><li><b>Achievements</b> with progress bars, such as First Ao5, streaks, Badge Hunter and Season Veteran.</li><li><b>Daily goal</b> with a progress bar and a streak.</li><li><b>Share card:</b> a picture of your PB single or latest ao5 that you can save or send.</li></ul>')+
+   sec('\uD83C\uDF0D','COMMUNITY',
+    '<p>Tap the gold diamond. You sign in with a username and a 6-number code.</p><ul>'+
+    '<li><b>Leaderboards</b> for every puzzle: AO5, PB and WEEKLY. See RULES for how it works.</li>'+
+    '<li><b>Weekly badges</b> from Bronze to Silver, Gold, Platinum, Diamond, Master and Legend, based on your best ao5 of the week.</li>'+
+    '<li><b>Seasons</b> last 5 months. A time-lapse replays your season.</li>'+
+    '<li><b>Challenges:</b> weekly or daily scrambles made by staff. Tap SOLVE and your time is sent for you.</li>'+
+    '<li><b>Members:</b> search people, FOLLOW them, and COMPARE with them.</li>'+
+    '<li><b>Friends:</b> invite by username, see who is online, and chat.</li>'+
+    '<li><b>Connection check</b> tests everything and tells you how to fix it.</li></ul>')+
+   sec('\uD83D\uDCBE','BACKUP AND DATA',
+    '<ul><li>SETTINGS &gt; DATA &gt; <b>EXPORT EVERYTHING</b> saves one file with all your solves and settings.</li><li><b>IMPORT</b> brings it back, and it also reads csTimer exports.</li><li>Do it every week. If you lose the phone, the file saves your solves.</li></ul>')+
+   sec('\uD83D\uDCF1','WHICH DEVICES?',
+    '<ul><li><b>Android app:</b> everything, including camera recording and Stackmat / GAN Bluetooth timers.</li><li><b>Web:</b> iPhone, iPad, Mac, Windows, Linux and Chromebook. Install it from the browser (Add to Home Screen) and it works offline.</li></ul>')+
+   sec('\uD83D\uDEA7','UNDER CONSTRUCTION: CLUES',
+    '<p>Two big features are still being built. Here are clues about what they will do.</p>'+
+    '<div class="gh">\uD83C\uDFA5 CAMERA '+st(cl)+'</div>'+
+    clue('The normal timer, but over a <b>live camera picture</b>. The timer sits at the top so the middle of the screen stays free.')+
+    clue('<b>REC</b> saves a video with sound. With VIDEO TIMER ON the timer, scramble, scramble picture and your last solves with ao5 are burned into the video.')+
+    clue('Front or back camera. Your solves and settings are shared with the normal timer. Android only.')+
+    '<div class="gh">\uD83E\uDD16 AI BATTLE '+st(al)+'</div>'+
+    clue('Two 3D cubes, one scramble. You solve yours with the timer while the <b>AI solves its own</b>. First to finish wins.')+
+    clue('The AI uses <b>CFOP, ROUX or ZB</b>. Pick SUB 3 to SUB 20: every solve it gets a new random time inside that band.')+
+    clue('Stackmat-style timers with red and green pads, a WIN / LOSS record, AO5 and AO12, and a history of every race.')+
+    clue('WATCH AI mode: replay the AI solve move by move. Real Stackmat or GAN timers can race the AI too.')+
+    '<div class="gh">\uD83D\uDD0E MORE HINTS</div>'+
+    clue('AI Battle is <b>practice only</b>. Its times never go on the leaderboard, so nobody can cheat their rank with it.')+
+    clue('The camera and AI Battle buttons show a padlock while they are locked. When the padlock disappears, they are open.')+
+    '<div class="rn">Open the locked buttons at the top of the timer to see a different clue each time.</div>');
+  return W}
+SETP.guide=function(b){b.appendChild(h('div',{cls:'setNote',text:'Everything this app can do, in one place.'}));b.appendChild(guideNode())};
 function settingsSheet(t){
   if(typeof t==='string')setTab=t;
-  var tabs=[['timer','⏱️','TIMER'],['display','🖥️','DISPLAY'],['color','🎨','COLOUR'],['scramble','🔀','SCRAMBLE'],['stats','📊','STATS'],['board','🏆','LEADERBOARD'],['background','🌌','BACKGROUND'],['data','💾','DATA'],['about','ℹ️','ABOUT'],['admin','🛡️','ADMIN']];
+  var tabs=[['timer','⏱️','TIMER'],['display','🖥️','DISPLAY'],['color','🎨','COLOUR'],['scramble','🔀','SCRAMBLE'],['stats','📊','STATS'],['board','🏆','LEADERBOARD'],['background','🌌','BACKGROUND'],['music','🎵','MUSIC'],['data','💾','DATA'],['guide','📖','THIS APP'],['rules','📜','RULES'],['about','ℹ️','ABOUT'],['admin','🛡️','ADMIN']];
   var bar=h('div',{cls:'setTabs'}),body=h('div',{cls:'setBody'});
   tabs.forEach(function(x){bar.appendChild(h('button',{cls:'stab'+(x[0]===setTab?' on':''),onclick:function(){settingsSheet(x[0])}},[h('span',{cls:'si',text:x[1]}),h('span',{text:x[2]})]))});
   SETP[setTab](body);
@@ -1769,7 +1918,10 @@ function bkRemind(tries){tries=tries||0;var i=bkInfo();if(i.n<15||bkLevel(i)==='
     [h('button',{cls:'chip',text:'LATER',onclick:function(){PROF.bkr=Date.now();persist();closeSheet()}}),h('button',{cls:'chip fill',text:'EXPORT NOW',onclick:function(){PROF.bkr=Date.now();persist();exportSheet()}})])}
 function exportText(){return JSON.stringify({app:'TCA TIMER',format:2,exported:new Date().toISOString(),data:DB})}
 function exportSheet(){
-  var txt=exportText(),n=0;DB.sessions.forEach(function(x){n+=x.solves.length});
+  if(TCA.exportFull){toast('Preparing your backup...');TCA.exportFull().then(function(r){exportSheet2(r.text,r.info)}).catch(function(){exportSheet2(exportText(),null)});return}
+  exportSheet2(exportText(),null)}
+function exportSheet2(txt,info){
+  var n=0;DB.sessions.forEach(function(x){n+=x.solves.length});
   var name='TCA-Timer-backup-'+new Date().toISOString().slice(0,10)+'.json';
   var ta=h('textarea',{rows:'4',readonly:'readonly'});ta.value=txt.length<1500000?txt:'(too long to show here: use SAVE FILE)';
   var save=h('button',{cls:'chip fill',text:'SAVE FILE',onclick:function(){
@@ -1777,7 +1929,7 @@ function exportSheet(){
     if(N&&N.saveFile){try{N.saveFile(name,txt)}catch(e){toast('Could not save the file')}return}
     try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();bkMark();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);toast('Saving '+name+' (if nothing downloads, use COPY)')}catch(e){toast('Use COPY instead')}}});
   openSheet('EXPORT EVERYTHING',[
-    h('div',{cls:'f',text:DB.sessions.length+' sessions · '+n+' solves · settings · profile · achievements'+(PROF.logo?' · logo':'')+'  ('+Math.round(txt.length/1024)+' KB)'}),
+    h('div',{cls:'f',text:DB.sessions.length+' sessions · '+n+' solves · settings · profile · achievements'+(PROF.logo?' · logo':'')+' · shop · badges · backgrounds · music · AI battle'+(info&&info.media?' · '+info.media+' media files ('+(Math.round(info.mediaBytes/104857.6)/10)+' MB)':'')+(info&&info.skipped?' · '+info.skipped+' big media files NOT included (limit 45 MB, you can still delete some and export again)':'')+'  ('+Math.round(txt.length/1024)+' KB)'}),
     h('div',{cls:'f'},[h('label',{text:'SAVE THE BACKUP'}),h('div',{cls:'segs'},[save,h('button',{cls:'chip',text:'COPY',onclick:function(){copy(txt)}})])]),
     h('div',{cls:'f'},[h('label',{text:'THE BACKUP TEXT (keep it somewhere safe)'}),ta])],[h('button',{cls:'chip',text:'BACK',onclick:function(){settingsSheet('data')}}),h('button',{cls:'chip fill',text:'DONE',onclick:closeSheet})])}
 var impTa=null,impMode='merge';
@@ -1812,13 +1964,15 @@ function doImport(text,mode){
       ses.forEach(function(x){var ex=null;DB.sessions.forEach(function(y){if(y.id===x.id)ex=y});
         if(!ex){DB.sessions.push(x);added+=x.solves.length}
         else{var have={};ex.solves.forEach(function(v){have[v.id]=1});x.solves.forEach(function(v){if(!have[v.id]){ex.solves.push(v);added++}});ex.solves.sort(function(a,b){return a.ts-b.ts})}});
+      if(TCA.mergeData)TCA.mergeData(d);
       var ip=d.prof||{};if(!PROF.logo&&ip.logo)PROF.logo=ip.logo;if(!PROF.name&&ip.name)PROF.name=String(ip.name).slice(0,20);if(!PROF.club&&ip.club)PROF.club=String(ip.club).slice(0,30);
       var ia=ip.ach||{};Object.keys(ia).forEach(function(k){if(!PROF.ach[k]||ia[k]<PROF.ach[k])PROF.ach[k]=ia[k]});
       var ie=ip.ev||{};PROF.ev=PROF.ev||{};Object.keys(ie).forEach(function(k){if(!PROF.ev[k])PROF.ev[k]=ie[k]})}}
   else{
     cs.forEach(function(x){added+=x.solves.length});
     if(mode==='replace'){DB.sessions=cs;DB.cur=cs[0].id}else cs.forEach(function(x){DB.sessions.push(x)})}
-  persist();toast('Imported '+added.toLocaleString('en-US')+' solves. Reloading...');setTimeout(function(){location.reload()},900)}
+  var fin=function(){persist();toast('Imported '+added.toLocaleString('en-US')+' solves. Reloading...');setTimeout(function(){location.reload()},900)};
+  if(isTca&&o.extra&&TCA.importExtra){toast('Restoring pictures, videos and music...');TCA.importExtra(o.extra,mode).then(fin,fin)}else fin()}
 function importSheet(){
   var ta=h('textarea',{rows:'5',placeholder:'Paste the backup text here, or choose a file'});impTa=ta;
   var segs=h('div',{cls:'segs'}),bs=[];
@@ -2052,7 +2206,7 @@ function bgFrame(ts){
 document.addEventListener('visibilitychange',function(){window.cubeSetPaused(document.hidden)});
 
 /* module API: things defined later */
-TCA.openSheet=openSheet;TCA.closeSheet=closeSheet;TCA.confirmSheet=confirmSheet;TCA.renderSide=renderSide;TCA.view=view;TCA.setView=setView;TCA.buzz=buzz;TCA.beep=beep;TCA.bgBurst=bgBurst;TCA.eff=eff;TCA.fmt=fmt;TCA.profData=profData;TCA.checkAch=checkAch;TCA.accent=ACC;TCA.pyraState=pyraState;TCA.cubeFaces=cubeFaces;TCA.cubeState=cubeState;TCA.skinRgb=skinRgb;TCA.BODIES=function(){return BODIES};TCA.SCHEMES=function(){return SCHEMES};
+TCA.openSheet=openSheet;TCA.closeSheet=closeSheet;TCA.confirmSheet=confirmSheet;TCA.renderSide=renderSide;TCA.view=view;TCA.setView=setView;TCA.buzz=buzz;TCA.beep=beep;TCA.bgBurst=bgBurst;TCA.eff=eff;TCA.fmt=fmt;TCA.profData=profData;TCA.checkAch=checkAch;TCA.accent=ACC;TCA.pyraState=pyraState;TCA.cubeFaces=cubeFaces;TCA.cubeState=cubeState;TCA.skinRgb=skinRgb;TCA.BODIES=function(){return BODIES};TCA.SCHEMES=function(){return SCHEMES};TCA.ACH=ACH;TCA.profPts=profPts;TCA.settings=settingsSheet;
 /* ====================================================================== start */
 window.CubeLib={nxnScramble:nxnScramble,cubeFaces:cubeFaces,cubeState:cubeState,aoOf:aoOf,aoAt:aoAt,stats:stats,parseTime:parseTime,fmt:fmt,makeScramble:makeScramble,eff:eff,DB:function(){return DB},ST:ST};
 
@@ -2069,7 +2223,15 @@ function recUI(on){
   if(on){recT0=Date.now();var f=function(){var t=Math.floor((Date.now()-recT0)/1000);b.textContent='\u25A0 STOP '+Math.floor(t/60)+':'+('0'+t%60).slice(-2)};f();recTick=setInterval(f,500)}
   else b.textContent='\u25CF REC'}
 var CAM_LOCKED=true;   /* true in the build where CAMERA is locked: UNDER CONSTRUCTION */
-function camLockSheet(){openSheet('CAMERA',[h('div',{cls:'lockBox'},[h('div',{cls:'lockIc',text:'\uD83D\uDEA7'}),h('b',{text:'UNDER CONSTRUCTION'}),h('small',{text:'Camera mode is locked for now. It is coming soon.'})])],[h('button',{cls:'chip fill',text:'OK',onclick:closeSheet})])}
+function lockSheet(title,what,soon,clues){var cl=clues&&clues.length?clues[Math.floor(Math.random()*clues.length)]:'';
+  var box=h('div',{cls:'lkBox'});
+  box.innerHTML='<div class="lkTape"></div><div class="lkStage"><svg class="lkGear g1" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8.2" stroke-width="3.6" stroke-dasharray="3.2 3.2"/><circle cx="12" cy="12" r="6.6" stroke-width="2.2"/><circle cx="12" cy="12" r="2.4" stroke-width="2"/></svg><svg class="lkLock" viewBox="0 0 100 120"><defs><linearGradient id="lkg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#d9962b"/></linearGradient><linearGradient id="lks" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f5ff"/><stop offset="1" stop-color="#8c9bc4"/></linearGradient></defs><g class="lkSh"><path d="M28 58V38a22 22 0 0 1 44 0v20" fill="none" stroke="url(#lks)" stroke-width="10" stroke-linecap="round"/></g><rect x="14" y="54" width="72" height="58" rx="12" fill="url(#lkg)" stroke="#8a5a12" stroke-width="2"/><rect x="20" y="60" width="60" height="9" rx="4.5" fill="rgba(255,255,255,.38)"/><g class="lkKey"><circle cx="50" cy="82" r="8" fill="#3a2506"/><rect x="46.5" y="86" width="7" height="16" rx="3" fill="#3a2506"/></g></svg><svg class="lkGear g2" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8.2" stroke-width="3.6" stroke-dasharray="3.2 3.2"/><circle cx="12" cy="12" r="6.6" stroke-width="2.2"/><circle cx="12" cy="12" r="2.4" stroke-width="2"/></svg><i class="lkSp a"></i><i class="lkSp b"></i><i class="lkSp c"></i></div>'+
+   '<h4>UNDER CONSTRUCTION</h4><p>'+what+'</p><p style="margin-top:.35rem;color:#8d9cc6">'+soon+'</p>'+
+   (cl?'<div class="lkClue"><b>\uD83D\uDD0D CLUE</b>'+cl+'<small>More clues: SETTINGS &gt; THIS APP</small></div>':'')+'<div class="lkSteps"><span class="ok">\u2713 DESIGN</span><span class="on">\uD83D\uDEA7 BUILDING</span><span>TESTING</span></div><div class="lkBar"></div>'+
+   '<span class="lkSoon">COMING SOON</span><div class="lkTape rev" style="margin-top:.7rem"></div>';
+  if(TCA.constructionScene){var stg=box.querySelector('.lkStage');if(stg){var scn=document.createElement('div');scn.innerHTML=TCA.constructionScene();stg.parentNode.replaceChild(scn.firstChild,stg)}}
+  openSheet(title,[box],[h('button',{cls:'chip fill',text:'OK',onclick:closeSheet})])}
+function camLockSheet(){lockSheet('CAMERA','Camera mode is locked while we build it.','Record your solves with the camera and keep them with your times.',['The timer floats over a live picture, and the middle stays free so your hands are never hidden.','Press REC and the video is saved with sound. The timer, the scramble and your last solves are burned into it.','Front camera or back camera: you choose. Your solves and settings are shared with the normal timer.','Hint: it works only on the Android app, because the camera needs the phone.'])}
 function setMode(m){
   var cam=m==='cam',n=CN();
   if(cam===isCam())return;
@@ -2095,7 +2257,7 @@ if(CAM_LOCKED){$('mCam').textContent='\uD83D\uDD12 CAMERA';$('mCam').classList.a
 $('mCam').onclick=function(){setMode('cam')};
 /* ---- AI BATTLE: opens the offline AI practice screen (battle.js). Never saved to the leaderboard. ---- */
 var AI_LOCKED=true;   /* true in the build where AI BATTLE is locked: UNDER CONSTRUCTION */
-function aiLockSheet(){openSheet('AI BATTLE',[h('div',{cls:'lockBox'},[h('div',{cls:'lockIc',text:'\uD83D\uDEA7'}),h('b',{text:'UNDER CONSTRUCTION'}),h('small',{text:'AI Battle is locked for now. It is coming soon.'})])],[h('button',{cls:'chip fill',text:'OK',onclick:closeSheet})])}
+function aiLockSheet(){lockSheet('AI BATTLE','AI Battle is locked while we build it.','Race a 3D AI solver (CFOP, ROUX or ZB) and see who finishes first.',['Two cubes get the same scramble. One is yours, the other solves itself. Who is faster?','The AI is not a fixed time: pick SUB 3 up to SUB 20 and it gets a new random time inside that band every solve.','You can also just WATCH the AI and replay its solve move by move.','Hint: a real Stackmat or GAN timer can race the AI too. Practice only: AI times never go on the leaderboard.'])}
 if(AI_LOCKED){$('mAi').textContent='\uD83D\uDD12 AI BATTLE';$('mAi').classList.add('locked')}
 $('mAi').onclick=function(){if(AI_LOCKED){aiLockSheet();return}if(!window.TCA_BATTLE){toast('AI Battle did not load');return}if(isCam())setMode('norm');window.TCA_BATTLE.open()};
 $('cRec').onclick=function(){var n=CN();if(!n||!n.camRec)return;if(!recOn){recUI(true);n.camRec(true)}else{n.camRec(false)}};
@@ -2126,7 +2288,7 @@ function annBox(C){if(!navigator.onLine)return;fb().then(function(F){return F.au
 async function sync(F,user,name){var r0=await sync0(F,user,name);try{if(r0&&!r0.deleted&&!(r0.banUntil>Date.now())){var I=PROF.info||{};await F.S.updateDoc(F.S.doc(F.db,'profiles',user.uid),{info:{bio:String(I.bio||'').slice(0,80),place:String(I.place||'').slice(0,24),main:String(I.main||'').slice(0,8),method:String(I.method||'').slice(0,10),yr:String(I.yr||'').slice(0,4),wca:String(I.wca||'').slice(0,10)}})}}catch(e){}return r0}
 async function sync0(F,user,name){await applyCfg(F);var r=myRank(),ref=F.S.doc(F.db,'profiles',user.uid),s=await F.S.getDoc(ref),d={lastLogin:F.S.serverTimestamp(),pts:r.pts,rank:r.rank,thumb:await thumb(),lb:(ST.lbShow===false?{}:myLb().lb),n:myLb().n,ach:Object.keys(PROF.ach||{}),sn:curSeason(),wkh:tr().wkh.slice(-30),tl:tr().tl.slice(-60),sh:tr().sh,bd:Object.keys(tr().bd).length};
   if(!s.exists()){await F.S.setDoc(ref,Object.assign({username:name,lower:name.toLowerCase(),createdAt:F.S.serverTimestamp(),banUntil:0,deleted:false},d));if(ST.lbShow!==false)await writeBoard(F,user);else await lbSync(F,user,ref,{});return{banUntil:0}}
-  var o=s.data();if(o.deleted)return{deleted:1};if(o.banUntil>Date.now())return{banUntil:o.banUntil};await F.S.updateDoc(ref,d);await lbSync(F,user,ref,o);return o}
+  var o=s.data();if(o.deleted)return{deleted:1};if(o.banUntil>Date.now())return{banUntil:o.banUntil};try{if(TCA.gifts)TCA.gifts(o.gifts)}catch(e){}await F.S.updateDoc(ref,d);await lbSync(F,user,ref,o);return o}
 var lbWarned=0;
 function lbWarn(e){if(lbWarned)return;lbWarned=1;toast(((e&&e.code)+'').indexOf('permission')>=0?'Leaderboard OFF is saved on this phone. The admin must publish the new Firebase rules (v2.14) to remove your times online.':'Could not update the leaderboard yet, it will retry')}
 async function lbSync(F,user,ref,o){var on=ST.lbShow!==false;
@@ -2255,9 +2417,13 @@ async function panel(A,F,tab){css();css2();adCss();if(tab)AS.tab=tab;
   A.querySelector('#adX').onclick=function(){A.remove()};
   try{await adLoad(F)}catch(e){A.querySelector('#adBd').innerHTML='<div class="adBox">Could not load ('+xs((e.code||e.message)+'')+').<br>Check the internet and that the rules are published (Firebase setup 2.8).</div>';return}
   A.querySelector('#adWho').textContent=ADM.un+' · '+RN[ADM.role];adShow(A,F)}
-function adShow(A,F){var T=[['mem','MEMBERS'],['bd','BOARD'],['rl','ROLES'],['nw','NEWS'],['lg','LOG'],['tl','TOOLS']],tb=A.querySelector('#adTb'),Bd=A.querySelector('#adBd');tb.innerHTML='';
+function adCheat(A,F,Bd){
+  if(!can(2)){Bd.innerHTML='<div class="adBox"><h4>CHEATS</h4><div class="adLk">needs ADMIN or higher</div></div>';return}
+  if(!TCA.adCheats){Bd.innerHTML='<div class="adBox">Cheats did not load.</div>';return}
+  TCA.adCheats(Bd,{F:F,by:ADM.un,say:function(t){adSay(t)},adSay:adSay,adRun:adRun,adLog:adLog,adAsk:adAsk,members:function(){return AS.P}})}
+function adShow(A,F){var T=[['mem','MEMBERS'],['bd','BOARD'],['rl','ROLES'],['nw','NEWS'],['lg','LOG'],['tl','TOOLS'],['ch','CHEATS']],tb=A.querySelector('#adTb'),Bd=A.querySelector('#adBd');tb.innerHTML='';
   T.forEach(function(t){var b=document.createElement('button');b.className='adB'+(AS.tab===t[0]?' on':'');b.textContent=t[1];b.onclick=function(){AS.tab=t[0];adShow(A,F)};tb.appendChild(b)});
-  ({mem:adMem,bd:adBoard,rl:adRoles,nw:adNews,lg:adLogView,tl:adTools})[AS.tab](A,F,Bd)}
+  ({mem:adMem,bd:adBoard,rl:adRoles,nw:adNews,lg:adLogView,tl:adTools,ch:adCheat})[AS.tab](A,F,Bd)}
 
 /* ---------------- MEMBERS ---------------- */
 function adMem(A,F,Bd){var now=Date.now(),st={n:0,on:0,d1:0,d7:0,k:0,h:0,x:0};
@@ -2289,7 +2455,9 @@ function adSheet(A,F,id){var p=AS.P.filter(function(x){return x.id===id})[0];if(
    '<div class="adSec"><h5>🏷 BADGE (shown on their profile)</h5>'+(can(2)?'<select class="adI" id="shB">'+bo+'</select><input class="adI" id="shBc" maxlength="14" placeholder="or type your own (14 letters)" value="'+(o.badge&&BADGES.indexOf(o.badge)<0?xs(o.badge):'')+'"><button class="adB g" id="shBs" style="width:100%">SAVE BADGE</button>':lock(2))+'</div>'+
    '<div class="adSec"><h5>🛡 STAFF ROLE</h5>'+(can(3)?(own||r0==='owner'?'<div class="adLk">The owner role cannot be changed here.</div>':'<select class="adI" id="shR">'+ro+'</select><button class="adB g" id="shRs" style="width:100%">SAVE ROLE</button><p>The person signs in to ADMIN with their username and the admin code and only sees what the role allows.</p>'):lock(3))+'</div>'+
    '<div class="adSec"><h5>🗑 ACCOUNT</h5>'+(can(2)?(low||!r0?(o.deleted?'<button class="adB g" id="shX2" style="width:100%">RESTORE ACCOUNT</button>':'<button class="adB r" id="shX2" style="width:100%">DELETE ACCOUNT</button><p>Removes their picture, points and leaderboard times. They can no longer sign in.</p>'):'<div class="adLk">Not allowed for this member.</div>'):lock(2))+'</div></div>';
-  A.appendChild(ov);var q=function(i){return ov.querySelector('#'+i)};q('shX').onclick=function(){ov.remove()};
+  A.appendChild(ov);var q=function(i){return ov.querySelector('#'+i)};
+  if(can(2)&&TCA.adGive&&!o.deleted){var xg=document.createElement('div');xg.className='adSec';ov.querySelector('.adCard').appendChild(xg);TCA.adGive(xg,{F:F,id:id,o:o,by:ADM.un,adRun:adRun,adLog:adLog,adAsk:adAsk,adSay:adSay,done:again})}
+  q('shX').onclick=function(){ov.remove()};
   if(q('shK'))q('shK').onclick=async function(){var ms=bn?0:Number(q('shD').value);if(await adRun((bn?'Unkick ':'Kick ')+o.username,async function(){await S.updateDoc(S.doc(F.db,'profiles',id),{banUntil:ms?now+ms:0});o.banUntil=ms?now+ms:0;await adLog(F,ms?'KICK '+adDur(ms):'UNKICK',o.username)}))again()};
   if(q('shH'))q('shH').onclick=async function(){var on=!o.noBoard;if(on&&!await adAsk('Hide '+o.username+'?','Their leaderboard times are deleted now and no new ones are accepted until you show them again.'))return;
     if(await adRun((on?'Hide ':'Show ')+o.username,async function(){await S.updateDoc(S.doc(F.db,'profiles',id),{noBoard:on});o.noBoard=on;var n=0;if(on)n=await adWipe(F,'board',[S.where('uid','==',id)],'del');await adLog(F,on?'HIDE FROM BOARD':'SHOW ON BOARD',o.username);return on?n+' times removed':null}))again()};
@@ -2481,7 +2649,7 @@ function badgeSection(pf){try{
 function thumb(){return new Promise(function(r){if(!PROF.logo)return r('');var im=new Image();im.onload=function(){try{var c=document.createElement('canvas');c.width=c.height=96;var x=c.getContext('2d'),k=Math.max(96/im.width,96/im.height);x.drawImage(im,(96-im.width*k)/2,(96-im.height*k)/2,im.width*k,im.height*k);r(c.toDataURL('image/jpeg',0.7))}catch(e){r('')}};im.onerror=function(){r('')};im.src=PROF.logo})}
 var PT=0;function pushSoon(){clearTimeout(PT);PT=setTimeout(pushNow,15000)}
 function pushNow(){var a=localStorage.getItem('tca_acct');if(!a||!navigator.onLine)return;fb().then(function(F){return F.auth.authStateReady().then(function(){if(F.auth.currentUser)return sync(F,F.auth.currentUser,a)})}).catch(function(){})}
-window.addEventListener('online',pushNow);
+window.addEventListener('online',pushNow);TCA.pushNow=pushNow;
 TCA.on('solve',function(sv){track(sv);var g=goalN(),c=perDay()[dk(new Date())]||0;fabUp();if(c===g){tr().stat.goals++;tlAdd('goal','Daily goal reached ('+g+' solves)');persist();checkAch(false,1500);scanAch();persist();toast('🎯 DAILY GOAL REACHED! Streak: '+streak()+' day'+(streak()===1?'':'s'))}
   if(CH&&sv.sc===CH.scr){var k=CH;CH=null;sendCh(k,sv)}});
 async function sendCh(k,sv){try{var F=await fb();await F.auth.authStateReady();var u=F.auth.currentUser;if(!u){toast('Sign in to send the challenge time');return}
@@ -2622,8 +2790,8 @@ function certificate(pz,label,val,out){
     s.onclick=function(){c.toBlob(function(b){var f;try{f=new File([b],fn,{type:'image/png'})}catch(e){}if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'My TCA certificate'}).catch(function(){});else{var a=el('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800);toast('Saving certificate…')}})}
   })}
 async function lbView(C,F){var S=F.S,st={p:'333',k:'cur'},sn=curSeason();
-  C.innerHTML='<div class="cmBox"><div style="text-align:center;color:#9db8ff;font-size:.78rem">🌟 SEASON '+sn+' resets in <b class="cdw" data-e="'+sStart(sn+1)+'"></b></div><select id="lbP"></select><div class="cmT"><button data-k="cur">AO5 (LATEST)</button><button data-k="pb">PB (SINGLE)</button><button data-k="wk">WEEKLY</button></div><button class="cmB" id="lbF">★ ONLY FOLLOWING: OFF</button><div id="lbN" style="text-align:center;color:#ffe58a;font-size:.78rem;margin-bottom:.4rem"></div><div id="lbR"></div></div>';
-  PZ.forEach(function(p){$('lbP').appendChild(el('option',null,p[1])).value=p[0]});
+  C.innerHTML='<div class="cmBox"><div style="text-align:center;color:#9db8ff;font-size:.78rem">🌟 SEASON '+sn+' resets in <b class="cdw" data-e="'+sStart(sn+1)+'"></b></div><select id="lbP"></select><div class="cmT"><button data-k="cur">AO5 (LATEST)</button><button data-k="pb">PB (SINGLE)</button><button data-k="wk">WEEKLY</button></div><button class="cmB" id="lbRl">📜 RULES · HOW IT WORKS · CHEATING</button><button class="cmB" id="lbF">★ ONLY FOLLOWING: OFF</button><div id="lbN" style="text-align:center;color:#ffe58a;font-size:.78rem;margin-bottom:.4rem"></div><div id="lbR"></div></div>';
+  $('lbRl').onclick=rulesOverlay;PZ.forEach(function(p){$('lbP').appendChild(el('option',null,p[1])).value=p[0]});
   async function go(){Array.prototype.forEach.call(C.querySelectorAll('[data-k]'),function(b){b.classList.toggle('on',b.dataset.k===st.k)});var R=$('lbR'),w=weekId(Date.now()),wk=st.k==='wk';
     $('lbN').innerHTML=wk?'Weekly ao5 board · new week in <b class="cdw" data-e="'+weekEnd(w)+'"></b>':st.k==='cur'?'Latest finished ao5 (5 fresh solves in a row)':'Best single of the season';tickCd();R.innerHTML='<div class="cmMsg"><span class="spn"></span>Loading…</div>';
     try{var c=[S.where('s','==','s'+sn),S.where('p','==',st.p)];if(wk)c.push(S.where('w','==',w));c.push(S.orderBy(wk?'wt':st.k));c.push(S.limit(50));var q=await S.getDocs(S.query.apply(null,[S.collection(F.db,'board')].concat(c))),n=0,h='';
@@ -2824,6 +2992,7 @@ applySettings();camLabels();layout();bgApply();devApply();newScramble(false);idl
 <script src="battle.js"></script>
 <script src="learn.js"></script>
 <script src="shop.js"></script>
+<script src="extras.js"></script>
 <script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 </body>
 </html>

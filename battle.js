@@ -670,7 +670,18 @@ var ICON={
 function ctl(id,icon,label){return'<button id="'+id+'" aria-label="'+label+'">'+ICON[icon]+'</button>'}
 function build(){
   if(built)return;built=true;
-  var st=document.createElement('style');st.id='tcaBattleCss';st.textContent=CSS;document.head.appendChild(st);
+  var st=document.createElement('style');st.id='tcaBattleCss';st.textContent=CSS+'\
+.bt-last{grid-column:1;margin:0 0 .55rem;padding:.5rem .6rem .55rem;border-radius:.9rem;background:linear-gradient(180deg,rgba(14,26,70,.9),rgba(8,16,48,.9));border:1px solid rgba(120,160,255,.28)}\
+.bl-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:.35rem}.bl-h span{font-size:.55rem;letter-spacing:.16em;color:#8d9cc6;font-weight:800}\
+.bl-h em{font-style:normal;font-size:.58rem;letter-spacing:.12em;font-weight:900;padding:.12rem .5rem;border-radius:99px;background:rgba(255,255,255,.08);color:#eef4ff}.bl-h em.win{background:rgba(25,211,162,.18);color:#19d3a2}.bl-h em.lose{background:rgba(255,77,109,.18);color:#ff6b86}\
+.bl-e{font-size:.7rem;color:#7f90c4;text-align:center;padding:.2rem 0}\
+.bl-m{display:flex;align-items:stretch;gap:.5rem}.bl-m i{align-self:center;font-style:normal;font-size:.62rem;font-weight:900;letter-spacing:.12em;color:#6b7bb0}\
+.bl-b{flex:1;text-align:center;padding:.4rem .2rem;border-radius:.7rem;background:rgba(255,255,255,.04);border:1px solid rgba(120,160,255,.2)}.bl-b small{display:block;font-size:.55rem;letter-spacing:.14em;color:#8d9cc6;font-weight:800}\
+.bl-b b{display:block;font:800 1.7rem ui-monospace,Menlo,Consolas,monospace;color:#eef4ff;margin-top:.05rem}.bl-b.w{border-color:rgba(25,211,162,.7);background:rgba(25,211,162,.1)}.bl-b.w b{color:#19d3a2}.bl-b.w.ai{border-color:rgba(255,77,109,.7);background:rgba(255,77,109,.1)}.bl-b.w.ai b{color:#ff6b86}\
+.bl-d{text-align:center;font-size:.62rem;letter-spacing:.06em;color:#9fb0e0;margin-top:.3rem;min-height:.8rem}\
+.bl-r{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:.4rem;justify-content:center}.bl-r span{font:700 .62rem ui-monospace,Menlo,Consolas,monospace;padding:.15rem .4rem;border-radius:99px;background:rgba(255,255,255,.05);color:#9fb0e0}.bl-r span s{text-decoration:none;color:#eef4ff}.bl-r .win{box-shadow:inset 0 0 0 1px rgba(25,211,162,.5)}.bl-r .lose{box-shadow:inset 0 0 0 1px rgba(255,77,109,.45)}\
+@media (orientation:landscape) and (max-height:560px){.bt-last{margin-bottom:.35rem;padding:.35rem .5rem}.bl-b b{font-size:1.2rem}.bl-r{display:none}}\
+';document.head.appendChild(st);
   ROOT=document.createElement('div');ROOT.id='bt';
   ROOT.innerHTML=
   '<div class="bt-hd"><button class="bt-x" id="btX" aria-label="Close">'+ICON.x+'</button><div class="bt-ttl"><b>AI BATTLE</b><small>OFFLINE \u00B7 PRACTICE \u00B7 NOT RANKED</small></div><div class="bt-score" id="btScore"></div><button class="bt-hb" id="btSnd" aria-label="Cube sound">'+ICON.snd+'</button><button class="bt-hb" id="btHistB" aria-label="History">'+ICON.hist+'</button></div>'+
@@ -684,6 +695,7 @@ function build(){
    '</div>'+
    '<div class="bt-scr"><code id="btScrTx"></code><button id="btNew">NEW</button></div>'+
    '<div class="bt-ao" id="btAo" title="Open history"></div>'+
+   '<div class="bt-last" id="btLast"></div>'+
    '<div class="bt-hint">HOLD THE CUBE WITH WHITE ON TOP AND GREEN IN FRONT</div>'+
    '<div class="bt-arena">'+
     '<div class="bt-card me" id="btMe"><div class="bt-nm"><b>YOU</b><small id="btMeSt">3D SCRAMBLE</small></div><canvas class="bt-cv" id="btCvMe" aria-label="Your scrambled cube in 3D, drag to turn"></canvas>'+
@@ -932,7 +944,17 @@ function hval(e){return e.pen===2?Infinity:e.p+(e.pen===1?2:0)}
 function hres(e){var v=hval(e);return v===Infinity?'lose':Math.abs(v-e.a)<.005?'draw':v<e.a?'win':'lose'}
 function hfmt(e){return e.pen===2?'DNF':f2(e.p+(e.pen===1?2:0))+(e.pen===1?'+':'')}
 function vfmt(v){return v==null?'–':v===Infinity?'DNF':f2(v)}
-function aoUI(){var b=$('btAo');if(!b)return;var o=hStats();
+function lastUI(){var b=$('btLast');if(!b)return;
+  if(!H.length){b.innerHTML='<div class="bl-h"><span>LAST SOLVE</span></div><div class="bl-e">No solves yet. After each race your time and the AI time stay here.</div>';return}
+  var e=H[H.length-1],pv=hval(e),res=hres(e),tag=res==='win'?'YOU WIN':res==='draw'?'DRAW':'AI WINS',
+   d=pv===Infinity?'DNF':Math.abs(pv-e.a).toFixed(2)+'s '+(res==='win'?'faster than the AI':res==='draw'?'':'slower than the AI');
+  var h='<div class="bl-h"><span>LAST SOLVE</span><em class="'+res+'">'+tag+'</em></div>'+
+   '<div class="bl-m"><div class="bl-b'+(res==='win'?' w':'')+'"><small>YOU'+(e.pen===1?' (+2)':'')+'</small><b>'+(pv===Infinity?'DNF':f2(pv))+'</b></div><i>VS</i>'+
+   '<div class="bl-b'+(res==='lose'?' w ai':'')+'"><small>AI</small><b>'+f2(e.a)+'</b></div></div><div class="bl-d">'+d+'</div>';
+  var rec=H.slice(-6,-1).reverse();
+  if(rec.length)h+='<div class="bl-r">'+rec.map(function(x){var v=hval(x);return'<span class="'+hres(x)+'"><s>'+(v===Infinity?'DNF':f2(v))+'</s> / '+f2(x.a)+'</span>'}).join('')+'</div>';
+  b.innerHTML=h}
+function aoUI(){lastUI();var b=$('btAo');if(!b)return;var o=hStats();
   b.innerHTML='<div class="a5"><small>AO5</small><b>'+vfmt(o.a5)+'</b></div><div><small>AO12</small><b>'+vfmt(o.a12)+'</b></div><div><small>BEST</small><b>'+vfmt(o.best)+'</b></div><div><small>MEAN \u00B7 '+o.n+'</small><b>'+vfmt(o.mean)+'</b></div>'}
 function recalc(){var b=SV.base||{w:0,l:0,d:0},w=b.w,l=b.l,d=b.d,st=0,bs=SV.best||0;
   H.forEach(function(e){var r=hres(e);if(r==='win'){w++;st++;if(st>bs)bs=st}else{st=0;if(r==='lose')l++;else d++}});
